@@ -20,11 +20,6 @@
     <img alt="Monthly contributions" src="./stats/impact-light.svg" width="410">
   </picture>
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./stats/languages-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="./stats/languages-light.svg">
-    <img alt="Languages" src="./stats/languages-light.svg" width="410">
-  </picture>
-  <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./stats/focus-dark.svg">
     <source media="(prefers-color-scheme: light)" srcset="./stats/focus-light.svg">
     <img alt="Recent focus" src="./stats/focus-light.svg" width="410">
