@@ -29,4 +29,9 @@
     <source media="(prefers-color-scheme: light)" srcset="./stats/focus-light.svg">
     <img alt="Recent focus" src="./stats/focus-light.svg" width="410">
   </picture>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./stats/history-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="./stats/history-light.svg">
+    <img alt="Yearly contributions" src="./stats/history-light.svg" width="410">
+  </picture>
 </p>

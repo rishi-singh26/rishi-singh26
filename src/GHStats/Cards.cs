@@ -24,6 +24,7 @@ public static class Cards
         ("streaks", "Streaks", StreakCard),
         ("activity", "Last 26 weeks", Activity),
         ("impact", "Monthly contributions", Impact),
+        ("history", "Yearly contributions", History),
         ("languages", "Languages", (s, t) => Bars(s.Languages, t, useShareColor: true)),
         ("focus", "Recent focus", (s, t) => Bars(s.Focus, t, useShareColor: false)),
     ];
@@ -103,6 +104,27 @@ public static class Cards
             return Rect(x, 164 - height, 44, height, t.Levels[3], 3)
                  + Text(x + 22, 157 - height, m.Total.ToString(), t.Muted, 11, "middle")
                  + Text(x + 22, 182, m.Label, t.Muted, 11, "middle");
+        }));
+    }
+
+    static string History(Stats s, Theme t)
+    {
+        // The ten most recent years fit; the last bar is the year still in progress.
+        var years = s.Days.GroupBy(d => d.Date.Year)
+            .Select(g => (Year: g.Key, Total: g.Sum(d => d.Count)))
+            .SkipWhile(y => y.Total == 0)
+            .TakeLast(10).ToList();
+        if (years.Count == 0) return Text(16, 100, "No contributions yet", t.Muted);
+        var max = Math.Max(1, years.Max(y => y.Total));
+        var slot = 378.0 / years.Count;
+        var width = Math.Min(44, slot * 0.7);
+        return string.Concat(years.Select((y, i) =>
+        {
+            var height = 100.0 * y.Total / max;
+            var middle = 16 + slot * i + slot / 2;
+            return Rect(middle - width / 2, 164 - height, width, height, t.Levels[3], 3)
+                 + Text(middle, 157 - height, y.Total.ToString("N0", CultureInfo.InvariantCulture), t.Muted, 11, "middle")
+                 + Text(middle, 182, y.Year.ToString(), t.Muted, 11, "middle");
         }));
     }
 
