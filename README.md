@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://qite.rishisingh.in"><picture>
+  <a href="https://qite.rishisingh.in" target="_blank" rel="noopener noreferrer"><picture>
     <source media="(prefers-color-scheme: dark)" srcset="./cards/qite-native-dark.svg">
     <source media="(prefers-color-scheme: light)" srcset="./cards/qite-native-light.svg">
     <img alt="Qite: prevent accidental quits on your Mac" src="./cards/qite-native-light.svg" width="410">
